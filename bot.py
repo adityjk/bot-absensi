@@ -1,6 +1,7 @@
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ApplicationBuilder, CallbackQueryHandler, CommandHandler, ContextTypes
 from datetime import datetime
+import os
 
 # Data absensi
 absensi = {}
@@ -92,7 +93,9 @@ async def kirim_laporan_ke_grup(context: ContextTypes.DEFAULT_TYPE) -> None:
 # Fungsi utama
 def main():
     # Masukkan API Token Anda di sini
-    API_TOKEN = "8026635161:AAEJ_Spgp6zMTGmr3LW2H7iNcqdJ572Shsg"
+    # Token comes from the environment; never commit it.
+
+    API_TOKEN = os.environ["API_TOKEN"]
 
     # Bangun aplikasi bot
     application = ApplicationBuilder().token(API_TOKEN).build()
